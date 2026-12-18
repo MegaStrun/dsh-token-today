@@ -1,0 +1,67 @@
+{
+  "name": "dsh-token-today",
+  "version": "0.1.2",
+  "description": "DeepSeek Harness 插件：在侧边栏用户名上方显示「今日 N tokens」，点击展开明细卡片（总用量 / 缓存命中率 / 未缓存输入 / 缓存读取 / 输出）。读取宿主 llm/stream 的真实用量，按本地日期累加，跨重启保留。A tiny sidebar token-usage widget for DeepSeek Harness: today's token total with a click-to-open breakdown card.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-client-plugin",
+    "token",
+    "usage",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "今日 Token 用量",
+    "summary": "侧边栏显示今日 Token 用量，点击看总用量 / 缓存命中 / 未缓存输入 / 缓存读取 / 输出。",
+    "categories": [
+      "观测",
+      "Web UI"
+    ],
+    "surfaces": [
+      "host",
+      "web"
+    ],
+    "capabilities": {
+      "provides": [
+        "slot:sidebar.footer.action"
+      ]
+    },
+    "compatibility": {
+      "node": ">=20"
+    }
+  }
+}

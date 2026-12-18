@@ -1,0 +1,6 @@
+# dsh-token-today bundle patch：在 profile 里插入一行宿主插件。
+# 这一行同时带来同名的客户端插件（package.json 的 dsh.client.platform = web），
+# 浏览器半侧把侧边栏页脚那一行注册进 sidebar.footer.action 槽位。
+- insert:
+    - id: token-today
+      name: dsh-token-today

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Today's Tokens",
+    "description": "Shows today's token total above the sidebar username, with a click-to-open breakdown card: total usage, cache hit rate, uncached input, cache reads, and output. Reads real host usage, accumulates per local day, and survives restarts."
+  }
+}
